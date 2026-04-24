@@ -77,6 +77,15 @@ Processes an array of directed edges and returns hierarchical metadata.
   npm run start
   ```
 
+## 🌐 Deployment Notes
+
+When deploying the application (e.g., to Render, Heroku, or a VPS):
+1. **Build Step**: Ensure `npm run build` is part of your build command.
+2. **Environment Variables**:
+   - Set `NODE_ENV=production` to ensure the server serves the static files from the `dist` folder.
+   - The server will automatically use the `PORT` environment variable provided by the platform.
+3. **Start Command**: Use `npm run start` (or `node server.ts`) for the production runtime.
+
 ## 📁 Project Structure
 
 - `server.ts`: Main entry point for the Express server and API logic.

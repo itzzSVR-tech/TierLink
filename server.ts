@@ -5,7 +5,8 @@ import cors from "cors";
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = process.env.PORT || 3000;
+  const isProduction = process.env.NODE_ENV === "production";
 
   app.use(cors());
   app.use(express.json());
@@ -231,8 +232,8 @@ async function startServer() {
     });
   });
 
-  // Vite middleware for development
-  if (process.env.NODE_ENV !== "production") {
+  // Serve static files / Vite middleware
+  if (!isProduction) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -246,8 +247,8 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+  app.listen(Number(PORT), "0.0.0.0", () => {
+    console.log(`Server running in ${isProduction ? 'production' : 'development'} mode on port ${PORT}`);
   });
 }
 
