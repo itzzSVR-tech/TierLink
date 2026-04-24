@@ -1,0 +1,6 @@
+{
+  "name": "TierLink",
+  "description": "Visualizes and analyzes node hierarchies, detecting cycles and computing tree depths from string input.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
